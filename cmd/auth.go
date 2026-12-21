@@ -123,12 +123,12 @@ func init() {
 }
 
 func promptAccountKey(stdin *os.File, stderr io.Writer) (string, error) {
-	fmt.Fprint(stderr, "Enter your account key: ")
+	_, _ = fmt.Fprint(stderr, "Enter your account key: ")
 
 	fd := int(stdin.Fd())
 	if term.IsTerminal(fd) {
 		keyBytes, err := term.ReadPassword(fd)
-		fmt.Fprintln(stderr)
+		_, _ = fmt.Fprintln(stderr)
 		if err != nil {
 			return "", fmt.Errorf("read account key: %w", err)
 		}
@@ -138,7 +138,7 @@ func promptAccountKey(stdin *os.File, stderr io.Writer) (string, error) {
 
 	reader := bufio.NewReader(stdin)
 	raw, err := reader.ReadString('\n')
-	fmt.Fprintln(stderr)
+	_, _ = fmt.Fprintln(stderr)
 	if err != nil && !errors.Is(err, io.EOF) {
 		return "", fmt.Errorf("read account key: %w", err)
 	}
@@ -162,8 +162,8 @@ func loginWithKey(raw string, stderr io.Writer) error {
 		return fmt.Errorf("save config: %w", err)
 	}
 
-	fmt.Fprintf(stderr, "Account key saved to %s\n", config.ConfigPath())
-	fmt.Fprintf(stderr, "UID: %s\n", key.UID)
+	_, _ = fmt.Fprintf(stderr, "Account key saved to %s\n", config.ConfigPath())
+	_, _ = fmt.Fprintf(stderr, "UID: %s\n", key.UID)
 
 	return nil
 }
@@ -172,8 +172,8 @@ func statusWithKey(flagValue string, stderr io.Writer) error {
 	key, source, err := auth.Resolve(flagValue)
 	if err != nil {
 		if errors.Is(err, auth.ErrNoAccountKey) {
-			fmt.Fprintln(stderr, "Not authenticated")
-			fmt.Fprintln(stderr, "Run 'he auth login', set HEALTHEXPORT_ACCOUNT_KEY, or pass --account-key.")
+			_, _ = fmt.Fprintln(stderr, "Not authenticated")
+			_, _ = fmt.Fprintln(stderr, "Run 'he auth login', set HEALTHEXPORT_ACCOUNT_KEY, or pass --account-key.")
 
 			return silentExitError(err, 2)
 		}
@@ -181,10 +181,10 @@ func statusWithKey(flagValue string, stderr io.Writer) error {
 		return err
 	}
 
-	fmt.Fprintln(stderr, "Authenticated")
-	fmt.Fprintf(stderr, "  Account key: %s\n", key.MaskedKey())
-	fmt.Fprintf(stderr, "  UID: %s\n", key.UID)
-	fmt.Fprintf(stderr, "  Source: %s\n", source)
+	_, _ = fmt.Fprintln(stderr, "Authenticated")
+	_, _ = fmt.Fprintf(stderr, "  Account key: %s\n", key.MaskedKey())
+	_, _ = fmt.Fprintf(stderr, "  UID: %s\n", key.UID)
+	_, _ = fmt.Fprintf(stderr, "  Source: %s\n", source)
 
 	return nil
 }
@@ -196,7 +196,7 @@ func logoutFromConfig(stderr io.Writer) error {
 	}
 
 	if cfg.AccountKey == "" {
-		fmt.Fprintln(stderr, "No account key in config")
+		_, _ = fmt.Fprintln(stderr, "No account key in config")
 		return nil
 	}
 
@@ -205,6 +205,6 @@ func logoutFromConfig(stderr io.Writer) error {
 		return fmt.Errorf("save config: %w", err)
 	}
 
-	fmt.Fprintf(stderr, "Account key removed from %s\n", config.ConfigPath())
+	_, _ = fmt.Fprintf(stderr, "Account key removed from %s\n", config.ConfigPath())
 	return nil
 }

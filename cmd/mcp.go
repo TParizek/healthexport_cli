@@ -87,16 +87,16 @@ func runMCPStatus(format string, stdout, stderr io.Writer) error {
 		return exitError(fmt.Errorf("unsupported output format %q", format), 4)
 	}
 
-	fmt.Fprintf(stderr, "HealthExport MCP status\n")
-	fmt.Fprintf(stderr, "  he version: %s\n", status.HEVersion)
-	fmt.Fprintf(stderr, "  authenticated: %t\n", status.Authenticated)
+	_, _ = fmt.Fprintf(stderr, "HealthExport MCP status\n")
+	_, _ = fmt.Fprintf(stderr, "  he version: %s\n", status.HEVersion)
+	_, _ = fmt.Fprintf(stderr, "  authenticated: %t\n", status.Authenticated)
 	if status.AuthSource != "" {
-		fmt.Fprintf(stderr, "  auth source: %s\n", status.AuthSource)
+		_, _ = fmt.Fprintf(stderr, "  auth source: %s\n", status.AuthSource)
 	}
-	fmt.Fprintf(stderr, "  config path: %s\n", status.ConfigPath)
-	fmt.Fprintf(stderr, "  api url: %s\n", status.APIURL)
+	_, _ = fmt.Fprintf(stderr, "  config path: %s\n", status.ConfigPath)
+	_, _ = fmt.Fprintf(stderr, "  api url: %s\n", status.APIURL)
 	if !status.Authenticated {
-		fmt.Fprintln(stderr, "  next step: run 'he auth login' on this host machine")
+		_, _ = fmt.Fprintln(stderr, "  next step: run 'he auth login' on this host machine")
 	}
 
 	return nil

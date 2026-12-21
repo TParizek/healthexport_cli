@@ -35,7 +35,7 @@ func (c *Client) FetchWorkoutJSON(ctx context.Context, path string, query url.Va
 		}
 		return fmt.Errorf("workout API request failed (connection or timeout)")
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		body := ""
 		if resp.StatusCode == http.StatusConflict {

@@ -314,9 +314,10 @@ func (c *WorkoutReader) workoutPages(ctx context.Context, q WorkoutPageQuery, su
 		}
 		out.Pages = append(out.Pages, WorkoutPage{p.Index, p.Section, data.Items})
 	}
-	if q.Section == "events" {
+	switch q.Section {
+	case "events":
 		out.Unit = "seconds from workout start"
-	} else if q.Section == "splitsKm" || q.Section == "splitsMi" {
+	case "splitsKm", "splitsMi":
 		out.Unit = "distance m; times s; averageHeartRate bpm"
 	}
 	return out, workoutOutputBound(out)
