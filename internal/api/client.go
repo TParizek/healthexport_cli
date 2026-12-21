@@ -112,7 +112,7 @@ func (c *Client) doJSON(req *http.Request, target any) error {
 	if err != nil {
 		return fmt.Errorf("send request to %s: %w", req.URL.String(), err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		body, readErr := io.ReadAll(resp.Body)

@@ -55,10 +55,11 @@ func TestWorkoutEndpointsAndScopedPages(t *testing.T) {
 		index := 7
 		items := []map[string]any{{"t": 0, "end": 5, "value": 2.5, "kind": "timeMean", "count": 3, "coverage": 5, "breakBefore": true}}
 		var next any = 1
-		if section == "events" {
+		switch section {
+		case "events":
 			items = []map[string]any{{"kind": "pause", "start": 100, "end": 110}}
 			next = nil
-		} else if section == "splitsKm" {
+		case "splitsKm":
 			items = []map[string]any{{"index": 1, "distance": 1000, "start": 0, "end": 400, "elapsedDuration": 400, "estimated": true}}
 			next = nil
 		}

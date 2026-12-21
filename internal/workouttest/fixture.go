@@ -87,7 +87,7 @@ func Handler(mutate func(*http.Request, map[string]any)) http.HandlerFunc {
 			return
 		}
 		if r.URL.Path == "/api/v2/workout-details/"+ID && r.URL.Query().Get("revision") != Revision {
-			http.Error(w, "changed", 409)
+			http.Error(w, "changed", http.StatusConflict)
 			return
 		}
 		body := Response(r)

@@ -1,6 +1,6 @@
 module github.com/TParizek/healthexport_cli
 
-go 1.24.0
+go 1.26.12
 
 require (
 	github.com/spf13/cobra v1.10.1

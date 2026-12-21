@@ -25,7 +25,7 @@ on the current machine.
 `),
 	Args: cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
-		fmt.Fprintf(cmd.OutOrStdout(), "he version %s\n", versionString())
+		_, _ = fmt.Fprintf(cmd.OutOrStdout(), "he version %s\n", versionString())
 		return nil
 	},
 }

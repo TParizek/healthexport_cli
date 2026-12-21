@@ -128,7 +128,7 @@ func runConfigSet(key, value string, stderr io.Writer) error {
 		return fmt.Errorf("save config: %w", err)
 	}
 
-	fmt.Fprintf(stderr, "Config updated: %s = %s\n", normalizedKey, value)
+	_, _ = fmt.Fprintf(stderr, "Config updated: %s = %s\n", normalizedKey, value)
 	return nil
 }
 
@@ -148,7 +148,7 @@ func runConfigGet(key string, stdout io.Writer) error {
 		return exitError(err, 4)
 	}
 
-	fmt.Fprintln(stdout, value)
+	_, _ = fmt.Fprintln(stdout, value)
 	return nil
 }
 
@@ -168,7 +168,7 @@ func runConfigList(stdout io.Writer) error {
 			value = maskAccountKey(value)
 		}
 
-		fmt.Fprintf(stdout, "%s=%s\n", key, value)
+		_, _ = fmt.Fprintf(stdout, "%s=%s\n", key, value)
 	}
 
 	return nil
